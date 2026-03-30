@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "tqr"
+version = "1.0.0"
+description = "Top Query Report - Analyze and optimize slow queries for MongoDB, MySQL, and PostgreSQL"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+authors = [
+  {name = "TQR Contributors"}
+]
+keywords = ["mongodb", "mysql", "postgresql", "query", "performance", "analysis", "index", "slow-query"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Database Administrators",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Database",
+  "Topic :: System :: Monitoring",
+]
+dependencies = [
+  "click>=8.1",
+  "rich>=13.0",
+  "tabulate>=0.9",
+  "jinja2>=3.1",
+  "python-dateutil>=2.8",
+  "regex>=2023.0",
+]
+
+[project.optional-dependencies]
+mongodb = ["pymongo>=4.6"]
+mysql = ["mysql-connector-python>=8.3"]
+postgresql = ["psycopg2-binary>=2.9"]
+all = [
+  "pymongo>=4.6",
+  "mysql-connector-python>=8.3",
+  "psycopg2-binary>=2.9",
+]
+dev = [
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+  "black>=23.0",
+  "mypy>=1.7",
+]
+
+[project.scripts]
+tqr = "tqr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tqr*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]

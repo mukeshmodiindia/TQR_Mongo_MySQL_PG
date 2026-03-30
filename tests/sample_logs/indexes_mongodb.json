@@ -1,0 +1,87 @@
+[
+  {
+    "name": "_id_",
+    "collection": "orders",
+    "database": "ecommerce",
+    "fields": [{"field": "_id", "direction": 1}],
+    "is_unique": true,
+    "usage_count": 125000,
+    "size_bytes": 8388608
+  },
+  {
+    "name": "idx_status",
+    "collection": "orders",
+    "database": "ecommerce",
+    "fields": [{"field": "status", "direction": 1}],
+    "is_unique": false,
+    "usage_count": 0,
+    "size_bytes": 4194304,
+    "comment": "Low-cardinality standalone index - should be compound"
+  },
+  {
+    "name": "idx_status_created",
+    "collection": "orders",
+    "database": "ecommerce",
+    "fields": [{"field": "status", "direction": 1}, {"field": "created_at", "direction": -1}],
+    "is_unique": false,
+    "usage_count": 8500,
+    "size_bytes": 12582912,
+    "comment": "Missing 'total' for the range predicate - also ESR order is wrong"
+  },
+  {
+    "name": "idx_customer",
+    "collection": "orders",
+    "database": "ecommerce",
+    "fields": [{"field": "customer_id", "direction": 1}],
+    "is_unique": false,
+    "usage_count": 45000,
+    "size_bytes": 5242880
+  },
+  {
+    "name": "_id_",
+    "collection": "users",
+    "database": "ecommerce",
+    "fields": [{"field": "_id", "direction": 1}],
+    "is_unique": true,
+    "usage_count": 250000,
+    "size_bytes": 4194304
+  },
+  {
+    "name": "idx_email",
+    "collection": "users",
+    "database": "ecommerce",
+    "fields": [{"field": "email", "direction": 1}],
+    "is_unique": true,
+    "usage_count": 95000,
+    "size_bytes": 6291456
+  },
+  {
+    "name": "idx_email_status",
+    "collection": "users",
+    "database": "ecommerce",
+    "fields": [{"field": "email", "direction": 1}, {"field": "status", "direction": 1}],
+    "is_unique": false,
+    "usage_count": 3200,
+    "size_bytes": 7340032,
+    "comment": "idx_email is a prefix of this - idx_email is redundant relative to this"
+  },
+  {
+    "name": "_id_",
+    "collection": "products",
+    "database": "ecommerce",
+    "fields": [{"field": "_id", "direction": 1}],
+    "is_unique": true,
+    "usage_count": 180000,
+    "size_bytes": 5242880
+  },
+  {
+    "name": "idx_category",
+    "collection": "products",
+    "database": "ecommerce",
+    "fields": [{"field": "category", "direction": 1}],
+    "is_unique": false,
+    "usage_count": 0,
+    "size_bytes": 3145728,
+    "comment": "Unused since category+price compound index was added"
+  }
+]

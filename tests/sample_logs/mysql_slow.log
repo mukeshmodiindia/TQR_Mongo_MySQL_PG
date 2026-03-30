@@ -1,0 +1,83 @@
+/usr/sbin/mysqld, Version: 8.0.34 (MySQL Community Server - GPL). started with:
+Tcp port: 3306  Unix socket: /var/run/mysqld/mysqld.sock
+Time                 Id Command    Argument
+# Time: 2024-01-15T10:00:01.234567Z
+# User@Host: appuser[appuser] @ app-server-01 [10.0.1.100]  Id:  1042
+# Query_time: 3.420000  Lock_time: 0.000120  Rows_sent: 42  Rows_examined: 850000
+# Rows_affected: 0
+# Schema: ecommerce  Last_errno: 0
+# Full_scan: Yes  Full_join: No  Tmp_table: No  Tmp_table_on_disk: No
+# Filesort: Yes  Filesort_on_disk: No
+SET timestamp=1705312801;
+SELECT order_id, total, customer_id FROM orders WHERE status = 'pending' AND total > 100 ORDER BY created_at DESC LIMIT 20;
+
+# Time: 2024-01-15T10:00:03.100123Z
+# User@Host: appuser[appuser] @ app-server-01 [10.0.1.100]  Id:  1043
+# Query_time: 3.650000  Lock_time: 0.000130  Rows_sent: 38  Rows_examined: 852000
+# Rows_affected: 0
+# Schema: ecommerce  Last_errno: 0
+# Full_scan: Yes  Full_join: No  Tmp_table: No  Tmp_table_on_disk: No
+# Filesort: Yes  Filesort_on_disk: No
+SET timestamp=1705312803;
+SELECT order_id, total, customer_id FROM orders WHERE status = 'pending' AND total > 100 ORDER BY created_at DESC LIMIT 20;
+
+# Time: 2024-01-15T10:01:00.000000Z
+# User@Host: api[api] @ localhost []  Id:  2001
+# Query_time: 2.100000  Lock_time: 0.500000  Rows_sent: 1  Rows_examined: 500000
+# Rows_affected: 0
+# Schema: ecommerce  Last_errno: 0
+# Full_scan: Yes  Full_join: Yes  Tmp_table: Yes  Tmp_table_on_disk: No
+# Filesort: No  Filesort_on_disk: No
+SET timestamp=1705312860;
+SELECT u.user_id, u.name, u.email, COUNT(o.order_id) AS order_count, SUM(o.total) AS lifetime_value FROM users u LEFT JOIN orders o ON u.user_id = o.user_id WHERE u.created_at >= '2023-01-01' AND u.status = 'active' GROUP BY u.user_id ORDER BY lifetime_value DESC LIMIT 10;
+
+# Time: 2024-01-15T10:02:00.000000Z
+# User@Host: report[report] @ reporting-server [10.0.2.50]  Id:  3001
+# Query_time: 5.800000  Lock_time: 0.000050  Rows_sent: 100  Rows_examined: 2000000
+# Rows_affected: 0
+# Schema: analytics  Last_errno: 0
+# Full_scan: Yes  Full_join: No  Tmp_table: Yes  Tmp_table_on_disk: Yes
+# Filesort: Yes  Filesort_on_disk: Yes
+SET timestamp=1705312920;
+SELECT product_id, product_name, SUM(quantity) AS total_sold, SUM(revenue) AS total_revenue FROM sales_facts WHERE sale_date BETWEEN '2024-01-01' AND '2024-01-15' GROUP BY product_id, product_name ORDER BY total_revenue DESC LIMIT 100;
+
+# Time: 2024-01-15T10:03:00.000000Z
+# User@Host: appuser[appuser] @ app-server-02 [10.0.1.101]  Id:  4001
+# Query_time: 0.850000  Lock_time: 0.000010  Rows_sent: 1  Rows_examined: 1
+# Rows_affected: 0
+# Schema: ecommerce  Last_errno: 0
+# Full_scan: No  Full_join: No  Tmp_table: No  Tmp_table_on_disk: No
+# Filesort: No  Filesort_on_disk: No
+SET timestamp=1705312980;
+SELECT user_id, name, email, status FROM users WHERE email = 'john.doe@example.com';
+
+# Time: 2024-01-15T10:04:00.000000Z
+# User@Host: appuser[appuser] @ app-server-01 [10.0.1.100]  Id:  5001
+# Query_time: 4.200000  Lock_time: 2.100000  Rows_sent: 0  Rows_examined: 75000
+# Rows_affected: 25000
+# Schema: ecommerce  Last_errno: 0
+# Full_scan: Yes  Full_join: No  Tmp_table: No  Tmp_table_on_disk: No
+# Filesort: No  Filesort_on_disk: No
+SET timestamp=1705313040;
+UPDATE orders SET status = 'processing', updated_at = NOW() WHERE status = 'pending' AND created_at < '2024-01-14';
+
+# Time: 2024-01-15T10:05:00.000000Z
+# User@Host: app[app] @ localhost []  Id:  6001
+# Query_time: 1.250000  Lock_time: 0.000000  Rows_sent: 50  Rows_examined: 250000
+# Rows_affected: 0
+# Schema: ecommerce  Last_errno: 0
+# Full_scan: Yes  Full_join: No  Tmp_table: No  Tmp_table_on_disk: No
+# Filesort: Yes  Filesort_on_disk: No
+SET timestamp=1705313100;
+SELECT * FROM products WHERE category_id = 5 AND price BETWEEN 10.00 AND 500.00 AND stock > 0 ORDER BY rating DESC, review_count DESC LIMIT 50;
+
+# Time: 2024-01-15T10:05:30.000000Z
+# User@Host: app[app] @ localhost []  Id:  6002
+# Query_time: 1.180000  Lock_time: 0.000000  Rows_sent: 50  Rows_examined: 248000
+# Rows_affected: 0
+# Schema: ecommerce  Last_errno: 0
+# Full_scan: Yes  Full_join: No  Tmp_table: No  Tmp_table_on_disk: No
+# Filesort: Yes  Filesort_on_disk: No
+SET timestamp=1705313130;
+SELECT * FROM products WHERE category_id = 5 AND price BETWEEN 10.00 AND 500.00 AND stock > 0 ORDER BY rating DESC, review_count DESC LIMIT 50;
+
